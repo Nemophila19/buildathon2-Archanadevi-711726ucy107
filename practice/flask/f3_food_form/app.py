@@ -13,3 +13,17 @@ Task: a page with a form asking for your favourite food.
 6. Push your practice (see the end of 03-PRACTICE.md).
 """
 # Put the code from the guide here (start with: from flask import ...).
+from flask import Flask, render_template, request
+
+app = Flask(__name__)
+
+@app.route("/", methods=["GET", "POST"])
+def index():
+    if request.method == "POST":
+        food = request.form.get("food")
+        meal = request.form.get("meal")
+        return render_template("food.html", food=food, meal=meal)
+    return render_template("food.html", food=None, meal=None)
+
+if __name__ == "__main__":
+    app.run(debug=True, port=8000)
