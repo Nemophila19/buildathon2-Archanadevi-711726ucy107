@@ -17,19 +17,27 @@ st.title("📊 Marks Table")
 
 col1, col2, col3 = st.columns(3)
 maths = col1.number_input("Maths", min_value=0, max_value=100, value=80)
+# TODO 1: two more inputs
+physics = col2.number_input("Physics", min_value=0, max_value=100, value=75)
+chemistry = col3.number_input("Chemistry", min_value=0, max_value=100, value=90)
 
-# TODO 1: make two more number inputs: physics in col2, chemistry in col3.
-#   Hint: copy the maths line above, then change the variable name, the column and the label.
+# TODO 2: Average with st.metric
+average = (maths + physics + chemistry) / 3
+st.metric("Average Marks", f"{average:.1f} / 100")
 
-# TODO 2: calculate the average of the three marks.
-#   Hint: add the three variables together, then divide by 3. Store it in a variable called average.
+# Your turn: Grade
+if average >= 90:
+    st.success("Grade: A 🌟 Excellent!")
+elif average >= 75:
+    st.success("Grade: B 👍 Good!")
+elif average >= 50:
+    st.warning("Grade: C - Keep trying!")
+else:
+    st.error("Grade: D - Need more practice!")
 
-# TODO 3: show the average with st.metric.
-#   Hint: st.metric("Average", ...). For 1 decimal place use the f-string f"{average:.1f}".
-
-# TODO 4: show a bar chart of the three marks.
-#   Hint: make a dictionary with two lists:
-#         data = {"Subject": ["Maths", "Physics", "Chemistry"], "Marks": [ ...your 3 variables... ]}
-#         then: st.bar_chart(data, x="Subject", y="Marks")
-
-# TODO 5 (extra): if the average is 75 or more, show st.success("🏆 Distinction!").
+# TODO 3: Bar chart of marks
+st.subheader("Marks Chart")
+st.bar_chart(
+    {"Marks": [maths, physics, chemistry]},
+)
+st.write("Maths:", maths, "| Physics:", physics, "| Chemistry:", chemistry)
